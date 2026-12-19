@@ -1,4 +1,4 @@
 package io.github.com.naivebayes.entity;
 
-public record Flower(String species, int sepalLength, int sepalWidth, int petalLength, int petalWidth) {
+public record Flower(double sepalLength, double sepalWidth, double petalLength, double petalWidth, String species) {
 }
