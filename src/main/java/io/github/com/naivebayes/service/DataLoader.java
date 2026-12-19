@@ -26,10 +26,10 @@ public class DataLoader {
         List<Flower> flowerData = new ArrayList<>();
 
         for (String[] row : rows) {
-            int sepalLength = Integer.valueOf(row[0]);
-            int sepalWidth = Integer.valueOf(row[1]);
-            int petalLength = Integer.valueOf(row[2]);
-            int petalWidth = Integer.valueOf(row[3]);
+            double sepalLength = Double.valueOf(row[0]);
+            double sepalWidth = Double.valueOf(row[1]);
+            double petalLength = Double.valueOf(row[2]);
+            double petalWidth = Double.valueOf(row[3]);
             String species = row[4];
 
             flowerData.add(new Flower(sepalLength, sepalWidth, petalLength, petalWidth, species));
