@@ -13,15 +13,80 @@ import io.github.com.naivebayes.entity.Banknote;
 import io.github.com.naivebayes.entity.Flower;
 
 public class DataLoader {
-    private final List<Flower> flowerData;
-    private final List<Banknote> banknoteData;
+    private final double[][] flowerData;
+    private final int[] flowerLabels;
+    private final double[][] banknoteData;
+    private final int[] banknoteLabels;
 
     public DataLoader() throws IOException {
-        flowerData = loadFlowerData("/data/iris/iris.csv");
-        banknoteData = loadBanknoteData("/data/banknote/banknote_authentication.csv");
+        List<Flower> flowerList = loadFlowerList("/data/iris/iris.csv");
+        flowerData = convertFlowerListToNestedArray(flowerList);
+        flowerLabels = getFlowerLabels(flowerList);
+
+        List<Banknote> banknoteList = loadBanknoteData("/data/banknote/banknote_authentication.csv");
+        banknoteData = convertBanknoteListToNestedArray(banknoteList);
+        banknoteLabels = getBanknoteLabels(banknoteList);
     }
 
-    private List<Flower> loadFlowerData(String path) throws IOException {
+    private int[] getFlowerLabels(List<Flower> flowerList) {
+        int[] labels = new int[150];
+
+        for (int i = 0; i < flowerList.size(); i++) {
+            switch (flowerList.get(i).species()) {
+                case "Iris-setosa":
+                    labels[i] = 0;
+                    break;
+                case "Iris-versicolor":
+                    labels[i] = 1;
+                    break;
+                case "Iris-virginica":
+                    labels[i] = 2;
+                    break;
+            }
+        }
+        return labels;
+    }
+
+    private int[] getBanknoteLabels(List<Banknote> banknoteList) {
+        int[] labels = new int[1372];
+
+        for (int i = 0; i < banknoteList.size(); i++) {
+            labels[i] = banknoteList.get(i).classing();
+        }
+        return labels;
+    }
+
+    private double[][] convertFlowerListToNestedArray(List<Flower> flowerDataList) {
+        double[][] data = new double[150][4];
+
+        for (int i = 0; i < flowerDataList.size(); i++) {
+            Flower flower = flowerDataList.get(i);
+
+            data[i][0] = flower.sepalLength();
+            data[i][1] = flower.sepalWidth();
+            data[i][2] = flower.petalLength();
+            data[i][3] = flower.petalWidth();
+        }
+
+        return data;
+    }
+
+    private double[][] convertBanknoteListToNestedArray(List<Banknote> banknoteList) {
+        double[][] data = new double[1372][4];
+
+        for (int i = 0; i < banknoteList.size(); i++) {
+            Banknote banknote = banknoteList.get(i);
+
+            data[i][0] = banknote.variance();
+            data[i][1] = banknote.skewness();
+            data[i][2] = banknote.curtosis();
+            data[i][3] = banknote.entropy();
+        }
+
+        return data;
+    }
+
+    private List<Flower> loadFlowerList(String path) throws IOException {
         List<String[]> rows = readRows(path);
         List<Flower> flowerData = new ArrayList<>();
 
@@ -72,11 +137,20 @@ public class DataLoader {
         }
     }
 
-    public List<Banknote> getBanknoteData() {
-        return List.copyOf(banknoteData);
+    public double[][] getBanknoteData() {
+        return banknoteData;
     }
 
-    public List<Flower> getFlowerData() {
-        return List.copyOf(flowerData);
+    public double[][] getFlowerData() {
+        return flowerData;
     }
+
+    public int[] getFlowerLabels() {
+        return flowerLabels;
+    }
+
+    public int[] getBanknoteLabels() {
+        return banknoteLabels;
+    }
+
 }
