@@ -1,21 +1,24 @@
 package io.github.com.naivebayes;
 
 import java.io.IOException;
-import java.util.List;
 
-import io.github.com.naivebayes.entity.Banknote;
-import io.github.com.naivebayes.entity.Flower;
 import io.github.com.naivebayes.service.DataLoader;
+import io.github.com.naivebayes.service.NaiveBayes;
 
 public class NaivebayesApplication {
 
     public static void main(String[] args) throws IOException {
         DataLoader loader = new DataLoader();
-        List<Flower> flowerData = loader.getFlowerData();
-        List<Banknote> banknoteData = loader.getBanknoteData();
-        System.out.println(flowerData);
-        System.out.println("----------------------");
-        System.out.println(banknoteData);
-    }
+        double[][] flowerData = loader.getFlowerData();
+        double[][] banknoteData = loader.getBanknoteData();
 
+        int[] flowerLabels = loader.getFlowerLabels();
+        int[] banknoteLabels = loader.getBanknoteLabels();
+
+        NaiveBayes naiveBayes = new NaiveBayes();
+
+        naiveBayes.fit(flowerData, flowerLabels);
+        String trainedData = naiveBayes.toString();
+        System.out.println(trainedData);
+    }
 }

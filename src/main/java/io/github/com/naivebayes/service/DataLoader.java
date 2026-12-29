@@ -29,7 +29,7 @@ public class DataLoader {
     }
 
     private int[] getFlowerLabels(List<Flower> flowerList) {
-        int[] labels = new int[150];
+        int[] labels = new int[flowerList.size()];
 
         for (int i = 0; i < flowerList.size(); i++) {
             switch (flowerList.get(i).species()) {
@@ -48,7 +48,7 @@ public class DataLoader {
     }
 
     private int[] getBanknoteLabels(List<Banknote> banknoteList) {
-        int[] labels = new int[1372];
+        int[] labels = new int[banknoteList.size()];
 
         for (int i = 0; i < banknoteList.size(); i++) {
             labels[i] = banknoteList.get(i).classing();
